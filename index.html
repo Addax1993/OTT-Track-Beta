@@ -1,0 +1,682 @@
+<!doctype html><html lang="fr"><head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OTT Track</title><link rel="manifest" href="./manifest.webmanifest?v=track1"><meta name="theme-color" content="#00515c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="OTT Track"><link rel="apple-touch-icon" href="./ott-run-180-v2.png"><style>
+:root{font:14px system-ui,Arial;color:#153944;background:#f0f6f6}*{box-sizing:border-box}body{margin:0}.app{max-width:900px;margin:auto;padding:12px}header{background:#00515c;color:white;padding:20px;border-radius:15px}header b{font-size:24px}header i{color:#d52879}nav{display:flex;gap:6px;margin:12px 0}button{background:#e2efef;color:#00515c;border:0;border-radius:9px;padding:10px 12px;font-weight:700;cursor:pointer}nav button{flex:1}button.active,.primary{background:#009f98;color:white}.danger{background:#ffe6ef;color:#a21d5c}.card,.group{background:white;border:1px solid #d6e6e6;border-radius:13px;padding:14px;margin:10px 0}.group{padding:0;overflow:hidden}.head{background:#00515c;color:white;padding:12px;font-weight:700}.head small{display:block;font-weight:400}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}label{font-size:12px;font-weight:700;display:block;margin:7px 0;color:#365e65}input,select{width:100%;padding:10px;margin-top:5px;border:1px solid #a8c6c7;border-radius:8px;background:white;color:#163842;font:inherit}h2{font-size:20px}h3{font-size:16px;margin:0 0 10px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.item{padding:10px 0;border-bottom:1px solid #e2ecec}.item:last-child{border:0}.hint{font-size:12px;color:#55737b;line-height:1.5}.metric{background:#e2f5f1;padding:10px;border-radius:8px}.metric strong{display:block;font-size:20px;color:#00515c}.error{color:#b01e5c}.scroll{overflow:auto;padding:8px}table{border-spacing:4px;width:max-content;min-width:100%}td,th{padding:10px;background:#f0f7f7;border-radius:7px;min-width:108px;text-align:center}th{background:#e0f1ef;color:#00515c}td:first-child,th:first-child{position:sticky;left:0;text-align:left;background:#e4f0f0;min-width:110px}.chrono{color:#009f98;font-weight:800;font-size:17px}.rec{color:#d52879;font-size:12px;font-weight:700}.sub{padding:7px 12px;background:#e7f3f2;font-weight:700;font-size:12px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d52879;outline-offset:2px}[hidden]{display:none!important}@media(max-width:400px){.app{padding:7px}.card{padding:10px}button{padding:9px 7px}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}input,select{min-width:0;max-width:100%}label{min-width:0}.row>*{max-width:100%}}
+
+#athlete-nav{margin:12px 0}#athlete-nav button{min-width:0}#athlete-nav button[aria-selected="true"]{background:#009f98;color:#fff}
+.pace-scroll{overflow-x:auto;max-width:100%;border:1px solid #d6e6e6;border-radius:10px;padding:4px;overscroll-behavior-x:contain}
+.pace-table{border-spacing:3px;width:max-content;min-width:100%;font-variant-numeric:tabular-nums}
+.pace-table th,.pace-table td{min-width:70px;padding:10px 7px;white-space:nowrap;text-align:center}
+.pace-table th:first-child,.pace-table td:first-child{min-width:66px;position:sticky;left:0;z-index:2;font-weight:800;background:#d9eeee;color:#00515c}
+.pace-table th:nth-child(2),.pace-table td:nth-child(2){min-width:86px;position:sticky;left:69px;z-index:2;background:#e4f3f0}
+.pace-table thead th{background:#00515c;color:white;position:sticky;top:0;z-index:3}
+.pace-table thead th:first-child,.pace-table thead th:nth-child(2){z-index:4;background:#00515c;color:white}
+.pace-table tbody tr:nth-child(even) td:not(:first-child):not(:nth-child(2)){background:#eaf5f5}
+.pace-table tbody tr[data-intensity="100"] td{background:#c9f3eb!important;font-weight:800}
+@media(max-width:380px){.pace-table th,.pace-table td{padding:8px 5px}#athlete-nav button{font-size:12px}}
+
+header.track-header{padding:0;background:#00333c;position:relative;overflow:hidden;border-radius:15px;line-height:0}
+header.track-header img{display:block;width:100%;height:auto;aspect-ratio:1536/560;object-fit:contain}
+.track-version{position:absolute;right:10px;bottom:6px;background:rgba(0,36,43,.82);border-radius:5px;padding:3px 5px;color:#eaf7f6;font-size:10px;line-height:1.1}
+
+.athlete-row{display:block}.athlete-invite-box{margin:12px 0 4px;padding:12px;border:1px solid #009f98;border-radius:10px;background:#e8f8f5}.athlete-invite-box strong{color:#00515c}.athlete-invite-box input{background:#fff}
+
+.athlete-inline-edit{margin:12px 0 5px;padding:13px;background:#edf8f6;border:1px solid #009f98;border-radius:10px}.athlete-inline-edit label{min-width:0}.athlete-inline-edit input{min-width:0;max-width:100%}
+
+.athlete-search-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.athlete-search-heading h3{margin:0}.athlete-search{display:flex;align-items:center;gap:5px;flex:1 1 190px;max-width:320px}
+.athlete-search input{margin:0;min-width:0;flex:1;width:100%}.athlete-search button{flex:none;padding:10px 12px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:430px){.athlete-search-heading{align-items:stretch}.athlete-search{max-width:none;flex-basis:100%}}
+textarea{width:100%;padding:10px;margin-top:5px;border:1px solid #a8c6c7;border-radius:8px;background:white;color:#163842;font:inherit;resize:vertical}.block-mode{margin-bottom:6px}.block-note{color:#00515c;font-size:12px}.session-type-choice{border:0;padding:0;margin:12px 0}.session-type-choice legend{font-weight:800;font-size:13px;margin-bottom:8px}.type-tiles{display:flex;gap:10px}.type-tiles button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;min-height:65px;font-size:22px;background:#e8f3f3;border:2px solid transparent}.type-tiles button strong{font-size:13px}.type-tiles button[aria-pressed="true"]{background:#d5f5ee;border-color:#009f98;color:#00515c}@media(max-width:360px){.type-tiles button{flex-direction:column;gap:3px}}
+</style></head><body><main class="app"><header class="track-header"><img src="./ott-track-banner.jpg" alt="OTT TRACK · Séances, allures, VMA" width="1536" height="560"><span class="track-version">V10.3</span></header><p id="status" role="status" aria-live="polite" class="hint">Connexion à Supabase requise.</p><section id="login" class="card"><h2>Connexion OTT</h2><label>Email<input id="email" type="email" autocomplete="username"></label><label>Mot de passe<input id="password" type="password" autocomplete="current-password"></label><p><button id="signin" class="primary">Se connecter</button></p><p class="hint">Coachs et athlètes utilisent le même formulaire.</p><button id="open-register" hidden>Créer mon compte avec une invitation</button> <button id="forgot-password" type="button">Mot de passe oublié ?</button></section><section id="recovery-request" class="card" hidden><h2>Réinitialiser mon mot de passe</h2><label>Adresse email<input id="recovery-email" type="email" autocomplete="email"></label><div class="row"><button id="send-recovery" class="primary" type="button">Recevoir le lien</button><button id="recovery-back" type="button">Retour</button></div><p class="hint" id="recovery-message" aria-live="polite"></p></section><section id="recovery-update" class="card" hidden><h2>Choisir un nouveau mot de passe</h2><label>Nouveau mot de passe (8 caractères minimum)<input id="new-password" type="password" autocomplete="new-password"></label><label>Confirmer le mot de passe<input id="confirm-password" type="password" autocomplete="new-password"></label><button id="save-new-password" type="button" class="primary">Changer mon mot de passe</button><p class="hint" id="new-password-message" aria-live="polite"></p></section><section id="register" class="card" hidden><h2 id="register-heading">Rejoindre OTT Track</h2><p><span id="registration-description">Invitation personnelle reçue de ton coach.</span></p><label>Email<input id="register-email" type="email" autocomplete="email"></label><label>Mot de passe (au moins 8 caractères)<input id="register-password" type="password" autocomplete="new-password"></label><div class="row"><button id="register-submit" class="primary">Créer mon compte</button><button id="register-back">Retour</button></div><p class="hint" id="register-status" aria-live="polite">Un email de confirmation sera envoyé. Ouvre-le sur ce même appareil.</p></section><section id="athlete-space" hidden>
+ <div class="card row"><h2 id="athlete-space-title">Mon espace athlète</h2><button id="athlete-logout" type="button">Déconnexion</button></div>
+ <nav aria-label="Navigation athlète" id="athlete-nav">
+  <button type="button" data-athlete-tab="session" class="active" aria-selected="true">Séance</button>
+  <button type="button" data-athlete-tab="pace" aria-selected="false">Tableau</button>
+  <button type="button" data-athlete-tab="vma" aria-selected="false">Ma VMA</button>
+ </nav>
+ <section id="athlete-tab-session"><div class="card"><h3>Mes séances publiées</h3><label for="athlete-session-select">Choisir une séance<select id="athlete-session-select" aria-label="Choisir une séance" disabled></select></label><div id="my-sessions" aria-live="polite"></div></div></section>
+ <section id="athlete-tab-pace" hidden><div class="card"><h3>Mon tableau d'allures</h3><p id="pace-vma-label" class="hint"></p><p class="hint">Allures théoriques calculées à partir de ta VMA. Fais glisser le tableau horizontalement pour voir toutes les distances.</p><div class="scroll pace-scroll"><table class="pace-table"><thead id="pace-head"></thead><tbody id="pace-body"></tbody></table></div><p class="hint">Les valeurs 5 km et 10 km sont des équivalences mathématiques à l'intensité indiquée, pas des prédictions de course.</p></div></section>
+ <section id="athlete-tab-vma" hidden><div class="card"><h3>Mon profil · VMA</h3><p id="athlete-name"></p><label>Ma VMA (km/h)<input id="my-vma" type="number" min="1" max="35" step="0.1"></label><button id="update-vma" class="primary">Mettre à jour ma VMA</button><p class="hint" id="my-vma-status" aria-live="polite">Une modification recalcule tes chronos, tes répétitions et ton tableau d'allures.</p></div></section>
+</section><div id="workspace" hidden><div class="row card"><label style="flex:1">Groupe d'entraînement<select id="group"></select></label><button id="logout">Déconnexion</button></div><nav><button data-tab="ath" class="active">Athlètes</button><button data-tab="ses">Séance</button><button data-tab="coach">Coach</button><button data-tab="admin" id="admin-tab" hidden>Administration</button></nav><section id="ath"><h2>Athlètes</h2><div class="card"><h3>Gérer les groupes</h3><div class="row"><input id="groupname" placeholder="Nom du nouveau groupe" style="flex:1;min-width:150px"><button id="addgroup">+ Groupe</button></div><p class="hint">Groupes initiaux : Adultes et Jeunes. Un athlète peut appartenir à plusieurs groupes.</p></div><div class="card"><h3 id="ath-title">Ajouter un athlète</h3><div class="grid"><label>Nom<input id="athname" maxlength="60"></label><label>VMA (km/h)<input id="athvma" type="number" min="1" max="35" step="0.1" value="15"></label></div><p><button id="saveath" class="primary">Ajouter</button> <button id="cancelath" hidden>Annuler</button></p></div><div class="card"><div class="athlete-search-heading"><h3>Athlètes du groupe</h3><div class="athlete-search"><label for="athlete-search" class="sr-only">Rechercher un athlète</label><input id="athlete-search" type="search" placeholder="🔎 Rechercher…" autocomplete="off" aria-controls="athlist"><button id="clear-athlete-search" type="button" aria-label="Effacer la recherche" hidden>✕</button></div></div><p id="athlete-search-feedback" class="hint" role="status" aria-live="polite" hidden></p><div id="athlist"></div><p class="hint">Retirer un athlète l'enlève du groupe, mais conserve son compte et son accès à OTT Track.</p></div><div class="card"><h3>Ajouter un athlète existant au groupe</h3><div class="row"><select id="existing" style="flex:1"></select><button id="join">Ajouter</button></div><div id="pending-athletes"></div></div></section><section id="ses" hidden><h2>Séance</h2><div class="card"><label>Séance enregistrée<select id="session"></select></label><div class="row"><button id="newsession">+ Nouvelle séance</button><button id="deletesession" class="danger">Supprimer la séance</button></div><label>Nom de la séance<input id="sessionname" maxlength="100" placeholder="Séance du mercredi"></label><div class="grid"><label>Date<input id="sessiondate" type="date"></label><label>VMA de référence<input id="ref" type="number" min="1" max="35" step="0.1" value="16"></label></div><fieldset class="session-type-choice"><legend>Type de séance</legend><div class="type-tiles"><button type="button" data-session-type="track" aria-pressed="true">🏟️<strong>Piste / Fractionné</strong></button><button type="button" data-session-type="free" aria-pressed="false">🌳<strong>Séance libre</strong></button></div></fieldset><select id="session-type" hidden><option value="track">Piste / Fractionné</option><option value="free">Séance libre</option></select><div id="free-session-fields" hidden><label>Consignes de Mégane<textarea id="free-instructions" rows="6" maxlength="6000" placeholder="Ex. 45 min EF, puis 10 × 15 s d’accélérations en côte."></textarea></label><p class="hint">Ces consignes seront affichées telles quelles, sans adaptation automatique.</p></div><label>Publication<select id="session-status"><option value="draft">Brouillon (coachs uniquement)</option><option value="published">Publiée (visible par les athlètes)</option></select></label><p class="hint" id="save-indicator" aria-live="polite">Sauvegarde automatique activée.</p></div><div id="track-session-fields"><div id="blocks"></div><div class="row"><button id="addblock" class="primary">+ Ajouter un bloc</button><button id="coachlink">Voir les chronos →</button></div><div class="card grid"><div class="metric">Effort total<strong id="effort">0:00</strong></div><div class="metric">Avec récupérations<strong id="duration">0:00</strong></div></div></div></section><section id="admin" hidden><h2>Administration OTT</h2><div class="card"><h3>Inviter un coach</h3><label>Nom du coach<input id="coach-name" maxlength="100" placeholder="Prénom et nom"></label><button id="create-coach-invite" class="primary" type="button">Générer une invitation</button><p id="coach-invite-status" class="hint" aria-live="polite"></p><div id="coach-invite-result" hidden><label>Lien d'invitation<input id="coach-invite-link" readonly></label><button id="copy-coach-invite" type="button">Copier le lien</button></div></div><div class="card"><h3>Coachs autorisés</h3><div id="coach-list"></div><p id="coach-active-feedback" class="hint" aria-live="polite"></p><p class="hint">Un coach désactivé ne peut plus accéder aux données OTT. Les invitations créent des comptes Coach, jamais Admin.</p></div></section><section id="coach" hidden><h2>Vue Coach · Séance complète</h2><div class="card"><label for="coach-session-select">Choisir un entraînement<select id="coach-session-select" aria-label="Choisir un entraînement"></select></label><p class="hint">Séances du groupe sélectionné, de la plus récente à la plus ancienne.</p></div><p class="hint">Mêmes distances et répétitions sur toute la séance = même groupe. Même chrono arrondi sur tous les blocs = même sous-groupe.</p><div id="coach-reference"></div><div id="results"></div></section></div></main><script>
+(()=>{'use strict';
+const URL='https://ycavxqpjoudrrzqkgbdi.supabase.co',KEY='sb_publishable_sRSc5z5OVAY-RaZvFmJjaQ_nOTmBG-b';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),valid=(n,a,b)=>Number.isFinite(n)&&n>=a&&n<=b,fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},short=s=>{s=Math.round(s);return s>=60?Math.floor(s/60)+"'"+String(s%60).padStart(2,'0')+'″':s+'″'},pace=(d,v,p)=>d*3.6/(v*p/100);
+// V5 : on compare les efforts avec la précision complète. À égalité (tolérance numérique), on prend l'entier inférieur.
+function closestReps(target,perRep){if(!valid(target,0,1e12)||!valid(perRep,1e-10,1e12))return 1;const ratio=target/perRep,low=Math.max(1,Math.floor(ratio)),high=low+1;const diffLow=Math.abs(low*perRep-target),diffHigh=Math.abs(high*perRep-target);const tolerance=1e-9*Math.max(1,target);return diffHigh<diffLow-tolerance?high:low}
+// Optimisation automatique distance (pas de 100 m) et repetitions.
+// Score = 50% ecart relatif par repetition + 50% ecart relatif total.
+function adaptBlock(b,referenceVma,athleteVma){
+ const refTime=pace(b.distance,referenceVma,b.intensity);
+ const totalTarget=refTime*b.repetitions;
+ const idealDistance=b.distance*athleteVma/referenceVma;
+ const eps=1e-10;
+ const evaluate=(distance)=>{
+  const time=pace(distance,athleteVma,b.intensity);
+  const idealReps=totalTarget/time;
+  const choices=[1,Math.max(1,Math.floor(idealReps)),Math.max(1,Math.ceil(idealReps))];
+  return choices.map(n=>({distance,n,t:time,r:recovery(b,time),score:0.5*Math.abs(time-refTime)/refTime+0.5*Math.abs(n*time-totalTarget)/totalTarget}));
+ };
+ let best=null;
+ function consider(c){
+  if(!best||c.score<best.score-eps){best=c;return}
+  if(Math.abs(c.score-best.score)>eps)return;
+  const da=Math.abs(c.distance-b.distance),db=Math.abs(best.distance-b.distance);
+  if(da<db-eps||(Math.abs(da-db)<=eps&&(c.n<best.n||(c.n===best.n&&c.distance<best.distance))))best=c;
+ }
+ // Start with original distance rounded to the nearest available 100 m.
+ const initial=Math.max(100,Math.round(b.distance/100)*100);
+ evaluate(initial).forEach(consider);
+ // Any candidate better than the current score must have its individual
+ // repetition-time error <= 2*best.score. This bounds the search exactly.
+ const maxRelative=2*best.score+eps;
+ const lower=Math.max(100,Math.floor(idealDistance*(1-maxRelative)/100)*100);
+ const upper=Math.max(lower,Math.ceil(idealDistance*(1+maxRelative)/100)*100);
+ for(let d=lower;d<=upper;d+=100)evaluate(d).forEach(consider);
+ return best;
+}
+let invitations=[],auth=null,groups=[],athletes=[],members=[],sessions=[],blocks=[],selectedSession=null,editingAth=null,role=null,myAthlete=null;let headerTimer=null,headerVersion=0,creating=null,headerSerial=Promise.resolve();const timers=new Map();
+const AUTH_KEY='ott_auth';
+const storeAuth=()=>{if(auth?.access_token&&auth?.refresh_token)localStorage.setItem(AUTH_KEY,JSON.stringify(auth))};
+const forgetAuth=()=>{localStorage.removeItem(AUTH_KEY);sessionStorage.removeItem(AUTH_KEY)};
+let refreshPromise=null;
+const msg=(s,error=false)=>{$('#status').textContent=s;$('#status').className=error?'error':'hint'},saveStatus=s=>{$('#save-indicator').textContent=s};
+async function request(path,{method='GET',body=null,authRequired=true,prefer=null}={}){if(authRequired&&!auth?.access_token)throw Error('Connexion nécessaire');const headers={'apikey':KEY,'Content-Type':'application/json'};if(auth?.access_token)headers.Authorization='Bearer '+auth.access_token;if(prefer)headers.Prefer=prefer;let res=await fetch(URL+path,{method,headers,body:body===null?undefined:JSON.stringify(body)});if(res.status===401&&auth?.refresh_token&&authRequired){await refresh();headers.Authorization='Bearer '+auth.access_token;res=await fetch(URL+path,{method,headers,body:body===null?undefined:JSON.stringify(body)})}if(!res.ok){const t=await res.text();throw Error('Supabase '+res.status+' : '+t.slice(0,230))}const text=await res.text();return text?JSON.parse(text):null}
+async function refresh(){
+ if(refreshPromise)return refreshPromise;
+ if(!auth?.refresh_token)throw Error('Session expirée');
+ refreshPromise=(async()=>{
+  const oldRefresh=auth.refresh_token;
+  const r=await fetch(URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:oldRefresh})});
+  if(!r.ok)throw Error('Session expirée, reconnect-toi');
+  const next=await r.json();
+  if(!next.access_token||!next.refresh_token)throw Error('Renouvellement de session invalide');
+  auth={...auth,...next};storeAuth();return auth;
+ })();
+ try{return await refreshPromise}finally{refreshPromise=null}
+} 
+const api=(table,query='',opts={})=>request('/rest/v1/'+table+'?'+query,opts),groupId=()=>$('#group').value;
+async function load(){[groups,athletes,members]=await Promise.all([api('groups','select=id,name&order=name'),api('athletes','select=id,name,vma,active,user_id&order=name'),api('group_members','select=group_id,athlete_id')]);if(!groups.length)throw Error('Aucun groupe dans la base');const previous=groupId();$('#group').innerHTML=groups.map(g=>`<option value="${g.id}">${esc(g.name)}</option>`).join('');if(groups.some(g=>g.id===previous))$('#group').value=previous;try{invitations=await api('athlete_invitations','select=athlete_id,created_at,expires_at,used_at,revoked_at&order=created_at.desc');}
+catch(e){invitations=[];msg('Statut des invitations indisponible : '+e.message,true)}
+await loadSessions();renderAth();renderSession();renderCoach()}
+async function loadSessions(){sessions=await api('sessions','select=id,name,group_id,coach_id,session_date,reference_vma,status,session_type,free_instructions&group_id=eq.'+encodeURIComponent(groupId())+'&order=session_date.desc,created_at.desc');if(!sessions.some(s=>s.id===selectedSession))selectedSession=sessions[0]?.id||null;await loadBlocks()}
+async function loadBlocks(){blocks=selectedSession?await api('session_blocks','select=*&session_id=eq.'+selectedSession+'&order=block_order'):[]}
+async function signIn(){try{$('#recovery-request').hidden=true;$('#recovery-update').hidden=true;msg('Connexion…');const email=$('#email').value.trim(),password=$('#password').value;if(!email||!password)throw Error('Renseigne ton email et ton mot de passe.');const a=await request('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password},authRequired:false});auth=a;storeAuth();await enterRole();msg('Connecté · données synchronisées avec Supabase')}catch(e){auth=null;forgetAuth();$('#login').hidden=false;$('#workspace').hidden=true;$('#athlete-space').hidden=true;msg(e.message,true)}}
+$('#signin').onclick=signIn;$('#logout').onclick=async()=>{try{await request('/auth/v1/logout',{method:'POST'})}catch(e){}auth=null;forgetAuth();$('#workspace').hidden=true;$('#athlete-space').hidden=true;$('#login').hidden=false;role=null;$('#admin-tab').hidden=true;$('#admin').hidden=true;msg('Déconnecté')};
+function show(t){['ath','ses','coach','admin'].forEach(x=>{$('#'+x).hidden=x!==t;document.querySelector('[data-tab="'+x+'"]').classList.toggle('active',x===t)});if(t==='coach')renderCoach();if(t==='admin')renderAdmin()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));$('#group').onchange=async()=>{try{$('#athlete-search').value='';clearTimeout(headerTimer);headerVersion++;selectedSession=null;await loadSessions();renderAth();renderSession();renderCoach();msg('Groupe chargé')}catch(e){msg(e.message,true)}};
+const groupAthletes=()=>athletes.filter(a=>a.active===true&&members.some(m=>m.group_id===groupId()&&m.athlete_id===a.id));
+function athleteInvitationState(a){
+ if(a.user_id)return {label:a.active?'🟢 Compte activé':'⚫ Compte désactivé',action:null};
+ const inv=invitations.filter(i=>i.athlete_id===a.id).sort((x,y)=>String(y.created_at).localeCompare(String(x.created_at)));
+ const current=inv.find(i=>!i.revoked_at&&!i.used_at);
+ if(current){
+  if(Date.parse(current.expires_at)>Date.now())return {label:'🟠 Invitation en cours · expire le '+new Date(current.expires_at).toLocaleDateString('fr-BE'),action:'Renouveler le lien'};
+  return {label:'🔴 Invitation expirée',action:'Nouveau lien'};
+ }
+ if(inv.length)return {label:'🔴 Invitation à renouveler',action:'Nouveau lien'};
+ return {label:'⚪ Non invité',action:'Inviter'};
+}
+function athleteRow(a,inGroup){
+ const state=athleteInvitationState(a);
+ const canDelete=role==='admin';
+ return `<div class="item athlete-row" data-athlete-row="${a.id}"><div class="row"><div><b data-athlete-display-name>${esc(a.name)}</b><div class="hint" data-athlete-display-vma>VMA ${a.vma} km/h · ${a.active?'Actif':'Inactif'}</div><div class="hint">${esc(state.label)}</div></div><div>
+ <button type="button" data-edit="${a.id}">Modifier</button>
+ ${state.action?`<button type="button" data-invite="${a.id}" class="primary">${esc(state.action)}</button>`:''}
+
+ ${inGroup?`<button type="button" data-remove-member="${a.id}" class="danger">Retirer</button>`:''}
+ ${canDelete?`<button type="button" data-delete-athlete="${a.id}" class="danger">Supprimer définitivement</button>`:''}
+ </div></div><div class="athlete-inline-edit" data-inline-edit="${a.id}" hidden>
+ <div class="grid"><label>Nom<input data-inline-name="${a.id}" maxlength="60" value="${esc(a.name)}"></label>
+ <label>VMA (km/h)<input data-inline-vma="${a.id}" type="number" min="1" max="35" step="0.1" value="${a.vma}"></label></div>
+ <div class="row" style="margin-top:10px"><button type="button" class="primary" data-save-inline="${a.id}">Enregistrer</button>
+ <button type="button" data-cancel-inline="${a.id}">Annuler</button></div>
+ <p class="hint" data-inline-feedback="${a.id}" aria-live="polite"></p>
+ </div><div class="athlete-invite-box" data-invite-box="${a.id}" hidden><strong>Invitation pour ${esc(a.name)}</strong><p class="hint" data-invite-feedback="${a.id}" aria-live="polite"></p><label>Lien personnel<input data-invite-link="${a.id}" readonly></label><button type="button" data-copy-invite="${a.id}">Copier le lien</button></div></div>`;
+}
+function normalizeAthleteSearch(text){return String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('fr').trim()}
+function filterAthleteRows(){
+ const term=normalizeAthleteSearch($('#athlete-search').value);
+ const rows=[...document.querySelectorAll('#athlist [data-athlete-row]')];
+ let visible=0;
+ for(const row of rows){
+  const athlete=athletes.find(a=>a.id===row.dataset.athleteRow);
+  const match=!term||normalizeAthleteSearch(athlete?.name).includes(term);
+  row.hidden=!match;if(match)visible++;
+ }
+ $('#clear-athlete-search').hidden=!term;
+ const feedback=$('#athlete-search-feedback');
+ feedback.hidden=!term;
+ if(term)feedback.textContent=visible?visible+' athlète'+(visible>1?'s':'')+' trouvé'+(visible>1?'s':''):'Aucun athlète trouvé dans ce groupe.';
+}
+$('#athlete-search').addEventListener('input',filterAthleteRows);
+$('#clear-athlete-search').addEventListener('click',()=>{$('#athlete-search').value='';filterAthleteRows();$('#athlete-search').focus()});
+function renderAth(){
+ const list=athletes.filter(a=>members.some(m=>m.group_id===groupId()&&m.athlete_id===a.id));
+ $('#athlist').innerHTML=list.length?list.map(a=>athleteRow(a,true)).join(''):'Aucun athlète dans ce groupe.';filterAthleteRows();
+ const remaining=athletes.filter(a=>!members.some(m=>m.group_id===groupId()&&m.athlete_id===a.id));
+ $('#existing').innerHTML=remaining.map(a=>`<option value="${a.id}">${esc(a.name)} · VMA ${a.vma}${a.active?'':' · Inactif (sera réactivé)'}</option>`).join('');
+ // Only athletes without ANY group are pending, others remain selectable in the dropdown.
+ const pending=athletes.filter(a=>!members.some(m=>m.athlete_id===a.id));
+ $('#pending-athletes').innerHTML=pending.length?'<h3 style="margin-top:16px">En attente · sans groupe</h3>'+pending.map(a=>athleteRow(a,false)).join(''):'';
+}
+function resetAth(){editingAth=null;$('#athname').value='';$('#athvma').value='15';$('#ath-title').textContent='Ajouter un athlète';$('#saveath').textContent='Ajouter';$('#cancelath').hidden=true}
+$('#cancelath').onclick=resetAth;
+function openInlineAthlete(id){
+ const box=document.querySelector('[data-inline-edit="'+id+'"]');
+ const a=athletes.find(x=>x.id===id);if(!box||!a)return;
+ document.querySelectorAll('[data-inline-edit]').forEach(el=>{if(el!==box)el.hidden=true});
+ box.querySelector('[data-inline-name]').value=a.name;
+ box.querySelector('[data-inline-vma]').value=a.vma;
+ box.querySelector('[data-inline-feedback]').textContent='';
+ box.hidden=false;
+ box.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function closeInlineAthlete(id){
+ const box=document.querySelector('[data-inline-edit="'+id+'"]');
+ if(box)box.hidden=true;
+}
+async function saveInlineAthlete(id){
+ const box=document.querySelector('[data-inline-edit="'+id+'"]');if(!box)return;
+ const name=box.querySelector('[data-inline-name]').value.trim();
+ const rawVma=box.querySelector('[data-inline-vma]').value;
+ const vma=Number(rawVma);
+ const feedback=box.querySelector('[data-inline-feedback]');
+ if(!name||name.length>60||!rawVma||!valid(vma,1,35)){
+  feedback.textContent='Indique un nom et une VMA entre 1 et 35.';return;
+ }
+ const button=box.querySelector('[data-save-inline]');button.disabled=true;
+ feedback.textContent='Enregistrement…';
+ try{
+  await api('athletes','id=eq.'+id,{method:'PATCH',body:{name,vma}});
+  const a=athletes.find(x=>x.id===id);if(a){a.name=name;a.vma=vma}
+  // Update visible row without replacing it or jumping to the top.
+  const row=box.closest('[data-athlete-row]');
+  const title=row.querySelector('[data-athlete-display-name]');if(title)title.textContent=name;
+  const vmaLabel=row.querySelector('[data-athlete-display-vma]');if(vmaLabel)vmaLabel.textContent='VMA '+vma+' km/h · '+(a?.active?'Actif':'Inactif');
+  box.hidden=true;msg('Athlète enregistré dans Supabase');
+ }catch(e){feedback.textContent='Erreur : '+e.message}
+ finally{button.disabled=false}
+}
+async function athleteListClick(e){const edit=e.target.closest('[data-edit]'),remove=e.target.closest('[data-remove-member]'),invite=e.target.closest('[data-invite]'),copy=e.target.closest('[data-copy-invite]'),save=e.target.closest('[data-save-inline]'),cancel=e.target.closest('[data-cancel-inline]');if(save){await saveInlineAthlete(save.dataset.saveInline);return}if(cancel){closeInlineAthlete(cancel.dataset.cancelInline);return}if(copy){await copyAthleteInvite(copy.dataset.copyInvite);return}
+ const del=e.target.closest('[data-delete-athlete]');
+ if(del){await permanentlyDeleteAthlete(del.dataset.deleteAthlete);return}if(invite){await generateInvite(invite.dataset.invite);return}if(edit){openInlineAthlete(edit.dataset.edit);return}if(remove&&confirm('Retirer cet athlète de ce groupe ? Il conservera son compte OTT Track mais ne verra plus les séances de ce groupe.'))try{await request('/rest/v1/rpc/remove_athlete_from_group',{method:'POST',body:{target_athlete_id:remove.dataset.removeMember,target_group_id:groupId()}});await load();msg('Athlète retiré du groupe. Son compte reste accessible.')}catch(err){msg(err.message,true)}}
+$('#athlist').onclick=athleteListClick;
+$('#pending-athletes').onclick=athleteListClick;
+$('#saveath').onclick=async()=>{try{const name=$('#athname').value.trim(),vma=Number($('#athvma').value);if(!name||!valid(vma,1,35)||!$('#athvma').value)throw Error('Nom et VMA entre 1 et 35 requis.');if(editingAth)await api('athletes','id=eq.'+editingAth,{method:'PATCH',body:{name,vma}});else{const added=await api('athletes','select=id',{method:'POST',body:{name,vma},prefer:'return=representation'});await request('/rest/v1/rpc/add_athlete_to_group',{method:'POST',body:{target_group_id:groupId(),target_athlete_id:added[0].id}})}resetAth();await load();msg('Athlète enregistré dans Supabase')}catch(e){msg(e.message,true)}};
+$('#join').onclick=async()=>{try{if(!$('#existing').value)throw Error('Aucun athlète à ajouter.');await request('/rest/v1/rpc/add_athlete_to_group',{method:'POST',body:{target_group_id:groupId(),target_athlete_id:$('#existing').value}});await load();msg('Athlète ajouté au groupe')}catch(e){msg(e.message,true)}};
+$('#addgroup').onclick=async()=>{try{const name=$('#groupname').value.trim();if(!name||name.length>80)throw Error('Indique un nom de groupe valide.');const added=await api('groups','select=id',{method:'POST',body:{name},prefer:'return=representation'});$('#groupname').value='';await load();$('#group').value=added[0].id;selectedSession=null;await loadSessions();renderAth();renderSession();msg('Groupe créé')}catch(e){msg(e.message,true)}};
+function renderSession(){$('#session').innerHTML=sessions.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');$('#session').value=selectedSession||'';const s=sessions.find(s=>s.id===selectedSession);$('#sessionname').value=s?.name||'';$('#sessiondate').value=s?.session_date||new Date().toISOString().slice(0,10);$('#ref').value=s?.reference_vma??16;$('#session-status').value=s?.status||'draft';$('#session-type').value=s?.session_type||'track';$('#free-instructions').value=s?.free_instructions||'';renderSessionType();renderBlocks()}
+$('#session').onchange=async()=>{try{clearTimeout(headerTimer);headerVersion++;await headerSerial;selectedSession=$('#session').value;await loadBlocks();renderSession();saveStatus('Enregistré dans Supabase')}catch(e){msg(e.message,true)}};
+$('#newsession').onclick=async()=>{clearTimeout(headerTimer);headerVersion++;try{await headerSerial}catch(e){}selectedSession=null;blocks=[];renderSession();$('#sessionname').focus();saveStatus('Nouvelle séance : indique un nom ou ajoute un bloc. Sauvegarde automatique.');msg('Nouvelle séance prête')};
+function renderSessionType(){
+ const free=$('#session-type').value==='free';
+ $('#free-session-fields').hidden=!free;
+ $('#track-session-fields').hidden=free;
+ document.querySelectorAll('[data-session-type]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sessionType===$('#session-type').value)));
+}
+document.querySelectorAll('[data-session-type]').forEach(b=>b.addEventListener('click',()=>{$('#session-type').value=b.dataset.sessionType;renderSessionType();queueHeader()}));
+function headerData(){const name=$('#sessionname').value.trim(),vma=Number($('#ref').value),date=$('#sessiondate').value;if(!valid(vma,1,35)||!date)throw Error('Indique une date et une VMA valide.');return {name:name||'Séance '+date,session_date:date,reference_vma:vma,status:$('#session-status').value,session_type:$('#session-type').value,free_instructions:$('#free-instructions').value.trim()}}
+async function ensureSession(){if(selectedSession)return selectedSession;if(creating)return creating;const data=headerData(),g=groupId();creating=(async()=>{const a=await api('sessions','select=id',{method:'POST',body:{...data,group_id:g,coach_id:auth.user.id},prefer:'return=representation'});selectedSession=a[0].id;await loadSessions();return selectedSession})();try{return await creating}finally{creating=null}}
+function queueHeader(){clearTimeout(headerTimer);const version=++headerVersion;saveStatus('Enregistrement en cours…');headerTimer=setTimeout(()=>{headerSerial=headerSerial.catch(()=>{}).then(async()=>{if(version!==headerVersion)return;try{const data=headerData();if(!selectedSession&&!$('#sessionname').value.trim()){saveStatus('Indique un nom pour créer la séance, ou ajoute un bloc.');return}const id=await ensureSession();if(version!==headerVersion)return;await api('sessions','id=eq.'+id,{method:'PATCH',body:data});const item=sessions.find(s=>s.id===id);if(item)Object.assign(item,data);$('#session').innerHTML=sessions.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');$('#session').value=id;saveStatus('✓ Enregistré automatiquement')}catch(e){saveStatus('Erreur de sauvegarde : '+e.message);msg(e.message,true)}})},650)}
+['sessionname','sessiondate','ref','session-status','session-type','free-instructions'].forEach(id=>$('#'+id).addEventListener('input',()=>{if(id==='ref')renderBlocks();if(id==='session-type')renderSessionType();queueHeader()}));$('#coachlink').onclick=()=>show('coach');
+$('#deletesession').onclick=async()=>{clearTimeout(headerTimer);headerVersion++;if(!selectedSession||!confirm('Supprimer cette séance et tous ses blocs ?'))return;try{await api('sessions','id=eq.'+selectedSession,{method:'DELETE'});selectedSession=null;await loadSessions();renderSession();saveStatus('Séance supprimée');msg('Séance supprimée')}catch(e){msg(e.message,true)}};
+const validB=b=>((b.effort_basis||'distance')==='time'?valid(b.duration_seconds,1,86400):valid(b.distance,1,100000))&&Number.isInteger(b.repetitions)&&valid(b.repetitions,1,1000)&&((b.intensity_mode||'vma')==='vma'?valid(b.intensity,1,300):['ef','pace10k','custom'].includes(b.intensity_mode))&&valid(b.recovery_value,0,10000)&&valid(b.recovery_between,0,100000),recovery=(b,t)=>b.recovery_type==='fixed'?b.recovery_value:t*b.recovery_value/100;
+const blockMode=b=>b.intensity_mode||'vma';
+const blockBasis=b=>b.effort_basis||'distance';
+const blockTime=(b,v)=>blockBasis(b)==='time'?Number(b.duration_seconds):blockMode(b)==='vma'?pace(b.distance,v,b.intensity):null;
+const mmss=n=>{n=Math.max(0,Math.round(n));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+function parseMMSS(text){const m=String(text).trim().match(/^(\d{1,4}):([0-5]\d)$/);return m?Number(m[1])*60+Number(m[2]):NaN}
+function blockLabel(b){const mode=blockMode(b);return mode==='vma'?b.intensity+'% VMA':mode==='ef'?'EF':mode==='pace10k'?'Allure 10 km':b.intensity_text||'Consigne libre'}
+function athleteBlock(b,referenceVma,athleteVma){
+ const mode=blockMode(b),basis=blockBasis(b);
+ if(mode!=='vma')return {adapted:false,n:b.repetitions,distance:basis==='time'?null:b.distance,t:basis==='time'?b.duration_seconds:null,r:b.recovery_type==='fixed'?b.recovery_value:basis==='time'?recovery(b,b.duration_seconds):null};
+ if(basis==='time')return {adapted:true,n:b.repetitions,distance:null,theoreticalDistance:Math.round(b.duration_seconds*athleteVma*b.intensity/360),t:b.duration_seconds,r:recovery(b,b.duration_seconds)};
+ return {...adaptBlock(b,referenceVma,athleteVma),adapted:true};
+}
+function totals(){
+ let effort=0,total=0,estimated=true;
+ blocks.forEach((b,i)=>{
+  if(!validB(b)){estimated=false;return}
+  const t=blockTime(b,Number($('#ref').value));
+  if(t===null){estimated=false;return}
+  const e=t*b.repetitions;effort+=e;
+  total+=e+(b.repetitions-1)*recovery(b,t)+(i<blocks.length-1?b.recovery_between:0);
+ });
+ $('#effort').textContent=estimated?fmt(effort):'—';
+ $('#duration').textContent=estimated?fmt(total):'—';
+}
+function refreshBlockMetrics(){
+ const ref=Number($('#ref').value);
+ for(const b of blocks){
+  const card=document.querySelector('[data-block="'+b.id+'"]');if(!card)continue;
+  const validBlock=validB(b);
+  const time=validBlock?blockTime(b,ref):null;
+  const chrono=card.querySelector('[data-out="chrono"]');
+  const effort=card.querySelector('[data-out="effort"]');
+  const details=card.querySelector('[data-out="details"]');
+  if(chrono)chrono.textContent=time!==null&&Number.isFinite(time)?fmt(time):'—';
+  if(effort)effort.textContent=time!==null&&Number.isFinite(time)?fmt(time*b.repetitions):'—';
+  if(details)details.textContent=(blockMode(b)==='vma'?'Adaptation VMA active':'Pas d’adaptation automatique')+(validBlock?'':' · Paramètres invalides');
+ }
+}
+function renderBlocks(){
+ $('#blocks').innerHTML=blocks.map((b,i)=>{
+  const mode=blockMode(b),basis=blockBasis(b),ok=validB(b),t=ok?blockTime(b,Number($('#ref').value)):null;
+  const opt=(v,label,current)=>`<option value="${v}" ${v===current?'selected':''}>${label}</option>`;
+  return `<div class="card" data-block="${b.id}"><div class="row"><h3>Bloc ${i+1}</h3><div><button type="button" data-duplicate-block="${b.id}">Dupliquer</button> <button type="button" class="danger" data-delblock="${b.id}">Supprimer</button></div></div>
+  <div class="grid"><label>Base du bloc<select data-field="effort_basis">${opt('distance','Distance (m)',basis)}${opt('time','Durée (mm:ss)',basis)}</select></label>
+  <label>${basis==='time'?'Durée (mm:ss)':'Distance (m)'}<input data-field="${basis==='time'?'duration_seconds':'distance'}" type="${basis==='time'?'text':'number'}" ${basis==='time'?'inputmode="numeric" placeholder="mm:ss"':'min="1"'} value="${basis==='time'?mmss(b.duration_seconds||60):b.distance}"></label>
+  <label>Répétitions<input data-field="repetitions" type="number" min="1" step="1" value="${b.repetitions}"></label>
+  <label>Intensité<select data-field="intensity_mode">${opt('vma','% VMA',mode)}${opt('ef','EF',mode)}${opt('pace10k','Allure 10 km',mode)}${opt('custom','Libre',mode)}</select></label>
+  ${mode==='vma'?`<label>Intensité (% VMA)<input data-field="intensity" type="number" min="1" max="300" value="${b.intensity}"></label>`:''}
+  ${mode==='custom'?`<label>Consigne d'intensité<input data-field="intensity_text" maxlength="200" value="${esc(b.intensity_text||'')}"></label>`:''}
+  <label>Type de récupération<select data-field="recovery_type">${opt('fixed','Fixe (secondes)',b.recovery_type)}${opt('percent','% du temps d’effort',b.recovery_type)}</select></label>
+  <label>Récupération ${b.recovery_type==='fixed'?'(mm:ss)':'(%)'}<input data-field="recovery_value" type="${b.recovery_type==='fixed'?'text':'number'}" ${b.recovery_type==='fixed'?'inputmode="numeric" placeholder="mm:ss"':'min="0"'} value="${b.recovery_type==='fixed'?mmss(b.recovery_value):b.recovery_value}"></label>
+  <label>Après le bloc (mm:ss)<input data-field="recovery_between" type="text" inputmode="numeric" placeholder="mm:ss" value="${mmss(b.recovery_between)}"></label></div>
+  <div class="grid"><div class="metric">Chrono / répétition<strong data-out="chrono">${t!==null?fmt(t):'Consigne libre'}</strong></div><div class="metric">Temps d'effort<strong data-out="effort">${t!==null?fmt(t*b.repetitions):'—'}</strong></div></div>
+  <p class="hint" data-out="details">${mode==='vma'?'Adaptation VMA active':'Pas d’adaptation automatique'}${!ok?' · Paramètres invalides':''}</p></div>`;
+ }).join('');$('#addblock').disabled=false;totals();
+}
+$('#addblock').onclick=async()=>{try{clearTimeout(headerTimer);headerVersion++;saveStatus('Enregistrement en cours…');const sid=await ensureSession();const b={session_id:sid,block_order:Math.max(0,...blocks.map(b=>b.block_order))+1,distance:400,repetitions:6,intensity:100,recovery_type:'fixed',recovery_value:60,recovery_between:180,effort_basis:'distance',duration_seconds:null,intensity_mode:'vma',intensity_text:null};await api('session_blocks','',{method:'POST',body:b});await loadBlocks();renderBlocks();saveStatus('✓ Bloc enregistré automatiquement');msg('Bloc ajouté')}catch(e){saveStatus('Erreur de sauvegarde');msg(e.message,true)}};
+$('#blocks').onclick=async e=>{
+ const duplicate=e.target.closest('[data-duplicate-block]');
+ if(duplicate){
+  const source=blocks.find(x=>x.id===duplicate.dataset.duplicateBlock);
+  if(!source)return;
+  try{
+   clearTimeout(headerTimer);headerVersion++;
+   saveStatus('Duplication en cours…');
+   const sid=await ensureSession();
+   const nextOrder=Math.max(0,...blocks.map(b=>b.block_order))+1;
+   await api('session_blocks','',{method:'POST',body:{
+    session_id:sid,block_order:nextOrder,distance:source.distance,
+    repetitions:source.repetitions,intensity:source.intensity,
+    recovery_type:source.recovery_type,recovery_value:source.recovery_value,
+    recovery_between:source.recovery_between,effort_basis:blockBasis(source),duration_seconds:source.duration_seconds,intensity_mode:blockMode(source),intensity_text:source.intensity_text
+   }});
+   await loadBlocks();renderBlocks();
+   saveStatus('✓ Bloc dupliqué en fin de séance');msg('Bloc dupliqué en fin de séance');
+  }catch(err){saveStatus('Erreur de duplication');msg(err.message,true)}
+  return;
+ }
+ const btn=e.target.closest('[data-delblock]');if(!btn||!confirm('Supprimer ce bloc ?'))return;try{await api('session_blocks','id=eq.'+btn.dataset.delblock,{method:'DELETE'});await loadBlocks();for(let i=0;i<blocks.length;i++){if(blocks[i].block_order!==i+1)await api('session_blocks','id=eq.'+blocks[i].id,{method:'PATCH',body:{block_order:i+1}})}await loadBlocks();renderBlocks();saveStatus('✓ Bloc supprimé');msg('Bloc supprimé')}catch(e){msg(e.message,true)}};
+const blockSaveTimers=new Map();
+function scheduleBlockSave(b){
+ clearTimeout(blockSaveTimers.get(b.id));
+ if(!validB(b)){saveStatus('Paramètres du bloc invalides');return}
+ saveStatus('Enregistrement en cours…');
+ blockSaveTimers.set(b.id,setTimeout(async()=>{
+  try{await api('session_blocks','id=eq.'+b.id,{method:'PATCH',body:{
+   distance:b.distance,repetitions:b.repetitions,intensity:b.intensity,
+   recovery_type:b.recovery_type,recovery_value:b.recovery_value,recovery_between:b.recovery_between,
+   effort_basis:blockBasis(b),duration_seconds:b.duration_seconds,intensity_mode:blockMode(b),intensity_text:b.intensity_text
+  }});saveStatus('✓ Bloc enregistré automatiquement')}
+  catch(e){saveStatus('Erreur de sauvegarde : '+e.message)}
+ },650));
+}
+function updateBlockField(e){
+ const input=e.target.closest('[data-field]');if(!input)return;
+ const b=blocks.find(x=>x.id===input.closest('[data-block]').dataset.block);if(!b)return;
+ const f=input.dataset.field;
+ if(f==='effort_basis'&&input.value==='time'&&!(Number(b.duration_seconds)>0))b.duration_seconds=60;
+ b[f]=['duration_seconds','recovery_between'].includes(f)||(f==='recovery_value'&&b.recovery_type==='fixed')?parseMMSS(input.value):['effort_basis','intensity_mode','intensity_text','recovery_type'].includes(f)?input.value:input.value===''?NaN:Number(input.value);
+ if(['effort_basis','intensity_mode','recovery_type'].includes(f))renderBlocks();else {totals();refreshBlockMetrics()} 
+ scheduleBlockSave(b);
+}
+$('#blocks').addEventListener('input',e=>{if(e.target.matches('select'))return;updateBlockField(e)});
+$('#blocks').addEventListener('change',e=>{if(e.target.matches('select'))updateBlockField(e)});
+function renderCoachSessionPicker(){
+ const select=$('#coach-session-select');
+ const sorted=sessions.slice().sort((a,b)=>String(b.session_date||'').localeCompare(String(a.session_date||''))||String(a.name).localeCompare(String(b.name)));
+ select.innerHTML=sorted.map(x=>`<option value="${x.id}">${esc(x.session_date||'Sans date')} · ${esc(x.name)}</option>`).join('');
+ select.disabled=!sorted.length;
+ select.value=selectedSession||'';
+}
+$('#coach-session-select').addEventListener('change',async e=>{
+ const id=e.target.value;
+ if(!sessions.some(x=>x.id===id))return;
+ const previous=selectedSession;
+ try{
+  clearTimeout(headerTimer);headerVersion++;
+  await headerSerial;
+  selectedSession=id;
+  await loadBlocks();
+  renderSession();
+  renderCoach();
+ }catch(err){selectedSession=previous;renderCoach();msg('Impossible de charger la séance : '+err.message,true)}
+});
+function renderCoachReference(){
+ const ses=sessions.find(x=>x.id===selectedSession);
+ if(!ses){$('#coach-reference').innerHTML='';return}
+ if(ses.session_type==='free'){
+  $('#coach-reference').innerHTML=`<div class="card"><h3>Consignes de la séance libre</h3><p style="white-space:pre-wrap">${esc(ses.free_instructions||'Aucune consigne.')}</p></div>`;return;
+ }
+ const lines=blocks.map((b,i)=>{
+  const t=blockTime(b,Number(ses.reference_vma));
+  return `<div class="item"><b>Bloc ${i+1} · ${b.repetitions} × ${blockBasis(b)==='time'?mmss(b.duration_seconds):b.distance+' m'} · ${esc(blockLabel(b))}</b><p class="hint">${t!==null?'Effort visé : '+fmt(t*b.repetitions):'Durée non calculée'} · Récupération après bloc : ${fmt(b.recovery_between)}</p></div>`;
+ });
+ $('#coach-reference').innerHTML=`<div class="card"><h3>Rappel de la séance de référence</h3><p>${esc(ses.name)}</p>${lines.join('')}</div>`;
+}
+function renderCoach(){
+ renderCoachSessionPicker();renderCoachReference();
+ const ses=sessions.find(x=>x.id===selectedSession);
+ if(!ses){$('#results').textContent='Sélectionne une séance.';return}
+ if(ses.session_type==='free'){$('#results').textContent='Séance libre : les consignes sont identiques pour tous les athlètes.';return}
+ if(!blocks.length){$('#results').textContent='Ajoute des blocs à la séance.';return}
+ if(blocks.some(b=>!validB(b))){$('#results').textContent='Paramètres invalides.';return}
+ const people=groupAthletes();
+ if(!people.length){$('#results').textContent='Aucun athlète dans ce groupe.';return}
+ const rows=people.map(a=>({a,cells:blocks.map(b=>athleteBlock(b,ses.reference_vma,a.vma))}));
+ // For mixed sessions, group by the whole set of prescribed distances/reps/durations.
+ const groupsMap=new Map();
+ for(const r of rows){
+  const key=r.cells.map((c,i)=>`${c.n}x${c.distance??'t'+c.t}:${blockMode(blocks[i])}`).join('|');
+  if(!groupsMap.has(key))groupsMap.set(key,[]);groupsMap.get(key).push(r);
+ }
+ $('#results').innerHTML=[...groupsMap.values()].sort((a,b)=>Math.min(...a.map(x=>x.a.vma))-Math.min(...b.map(x=>x.a.vma))).map((items,gi)=>{
+  const subs=new Map();
+  for(const item of items){const key=item.cells.map(c=>c.t===null?'libre':Math.round(c.t)+'|'+(c.r===null?'':Math.round(c.r))).join(';');if(!subs.has(key))subs.set(key,[]);subs.get(key).push(item)}
+  return `<div class="group"><div class="head">Groupe ${gi+1}</div>`+[...subs.values()].sort((a,b)=>a[0].a.vma-b[0].a.vma).map((sub,si)=>`<div class="sub">Sous-groupe ${si+1}</div><div class="scroll"><table><thead><tr><th>Athlète</th>${blocks.map((b,i)=>`<th>Bloc ${i+1}<br>${esc(blockLabel(b))}</th>`).join('')}<th>Effort total</th></tr></thead><tbody>${sub.sort((a,b)=>a.a.vma-b.a.vma).map(item=>`<tr><td>${esc(item.a.name)}<div class="hint">VMA ${item.a.vma}</div></td>${item.cells.map((c,i)=>`<td><b>${c.n} × ${c.distance!==null?c.distance+' m':mmss(c.t)}</b>${c.theoreticalDistance!=null?`<div class="hint">≈ ${c.theoreticalDistance} m / répétition</div>`:''}<div class="chrono">${c.t!==null?fmt(c.t):'—'}</div><div class="rec">${c.r!==null?'R '+fmt(c.r):'R selon consigne'}</div></td>`).join('')}<td>${item.cells.every(c=>c.t!==null)?fmt(item.cells.reduce((v,c)=>v+c.n*c.t,0)):'—'}</td></tr>`).join('')}</tbody></table></div>`).join('')+'</div>';
+ }).join('');
+}
+// V7: secure invitations, email confirmation, athlete role, and published sessions.
+const inviteParam=()=>new URLSearchParams(location.search).get('invite');
+  const coachInviteParam=()=>new URLSearchParams(location.search).get('coach_invite');
+  const anyInviteParam=()=>coachInviteParam()||inviteParam();
+const authHeaders=()=>({'apikey':KEY,'Content-Type':'application/json'});
+async function showRegistration(){
+ if(!anyInviteParam())return;
+ $('#register').hidden=false;$('#login').hidden=true;$('#workspace').hidden=true;$('#athlete-space').hidden=true;
+ $('#register-heading').textContent='Rejoindre OTT Track';
+ $('#register-submit').disabled=true;
+ $('#registration-description').textContent='Vérification de ton invitation…';
+ if(coachInviteParam()){
+  $('#register-heading').textContent='Bienvenue sur OTT Track';
+  $('#registration-description').textContent='Invitation personnelle pour rejoindre OTT en tant que coach.';
+  $('#register-submit').disabled=false;return;
+ }
+ try{
+  const response=await fetch(URL+'/functions/v1/get-athlete-invitation',{method:'POST',headers:authHeaders(),body:JSON.stringify({token:inviteParam()})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.valid)throw Error(data.error||'Invitation invalide ou expirée');
+  const firstName=String(data.athlete_name||'').trim().split(/\s+/)[0];
+  $('#register-heading').textContent='Bienvenue '+firstName+' !';
+  $('#registration-description').textContent='Voici ton invitation personnelle à OTT Track. Crée ton compte pour retrouver tes séances et tes allures.';
+  $('#register-submit').disabled=false;
+ }catch(e){
+  $('#register-heading').textContent='Invitation indisponible';
+  $('#registration-description').textContent=e.message+' Contacte ton coach pour obtenir un nouveau lien.';
+ }
+} 
+$('#open-register').onclick=showRegistration;
+$('#register-back').onclick=()=>{$('#register').hidden=true;$('#login').hidden=false};
+$('#register-submit').onclick=async()=>{
+ try{
+  const email=$('#register-email').value.trim(),password=$('#register-password').value;
+  if(!anyInviteParam()||!email.includes('@')||password.length<8)throw Error('Indique un email valide et un mot de passe de 8 caractères minimum.');
+  $('#register-status').textContent='Création en cours…';
+  const redirect=new globalThis.URL(location.pathname,location.origin);redirect.searchParams.set(coachInviteParam()?'coach_invite':'invite',anyInviteParam());
+  const res=await fetch(URL+'/auth/v1/signup?redirect_to='+encodeURIComponent(redirect.href),{method:'POST',headers:authHeaders(),body:JSON.stringify({email,password})});
+  const data=await res.json();if(!res.ok)throw Error(data.msg||data.error_description||data.message||'Inscription impossible');
+  $('#register-status').textContent='Vérifie ton email et ouvre le lien de confirmation. Reviens ensuite dans OTT pour activer ton profil.';
+ }catch(e){$('#register-status').textContent=e.message}
+};
+async function permanentlyDeleteAthlete(id){
+ if(role!=='admin'){msg('Suppression réservée à l’administrateur.',true);return}
+ const a=athletes.find(x=>x.id===id);if(!a)return;
+ if(!confirm('Supprimer définitivement '+a.name+' ?\n\nIl perdra l’accès à OTT Track. Son compte et ses données seront supprimés. S’il revient, un nouveau compte devra être créé.'))return;
+ try{
+  msg('Suppression de '+a.name+' en cours…');
+  const result=await request('/functions/v1/delete-athlete-account',{method:'POST',body:{athlete_id:id}});
+  if(!result.success)throw Error(result.error||'Suppression non confirmée');
+  await load();msg('Athlète '+a.name+' supprimé définitivement.');
+ }catch(e){msg('Suppression non terminée : '+e.message,true)}
+}
+async function generateInvite(id){
+ const a=athletes.find(x=>x.id===id);
+ const box=document.querySelector('[data-invite-box="'+id+'"]');
+ if(!a||!box)return;
+ const feedback=box.querySelector('[data-invite-feedback]');
+ const input=box.querySelector('[data-invite-link]');
+ box.hidden=false;input.value='';feedback.textContent='Génération du lien pour '+a.name+'…';
+ try{
+  const result=await request('/functions/v1/create-athlete-invitation',{method:'POST',body:{athlete_id:id}});
+  if(!result.invitation_url)throw Error(result.error||'Aucun lien retourné');
+  input.value=result.invitation_url;
+  feedback.textContent='Lien pour '+a.name+' · valable 7 jours. Un nouveau lien révoque les précédents.';
+  invitations.unshift({athlete_id:id,created_at:new Date().toISOString(),expires_at:result.expires_at,used_at:null,revoked_at:null});
+  const button=document.querySelector('[data-athlete-row="'+id+'"] [data-invite]');if(button)button.textContent='Renouveler le lien';
+  box.scrollIntoView({block:'nearest',behavior:'smooth'});
+ }catch(e){feedback.textContent='Invitation pour '+a.name+' : '+e.message}
+}
+async function copyAthleteInvite(id){
+ const box=document.querySelector('[data-invite-box="'+id+'"]');if(!box)return;
+ const input=box.querySelector('[data-invite-link]');
+ const feedback=box.querySelector('[data-invite-feedback]');
+ const name=athletes.find(x=>x.id===id)?.name||'cet athlète';
+ if(!input.value){feedback.textContent='Génère d’abord un lien.';return}
+ try{await navigator.clipboard.writeText(input.value);feedback.textContent='Lien copié pour '+name+'.'}
+ catch(e){input.focus();input.select();feedback.textContent='Lien sélectionné pour '+name+' : copie-le manuellement.'}
+}
+async function enterRole(){
+ const coaches=await api('coaches','select=id,role,active&id=eq.'+auth.user.id);
+ if(coaches.length&&coaches[0].active===true){
+  if(coachInviteParam())history.replaceState(null,'',location.pathname);
+  role=coaches[0].role==='admin'?'admin':'coach';
+  $('#admin-tab').hidden=role!=='admin';$('#login').hidden=true;$('#register').hidden=true;
+  $('#athlete-space').hidden=true;$('#workspace').hidden=false;await load();return;
+ }
+ let own=await api('athletes','select=id,name,vma&user_id=eq.'+auth.user.id);
+ if(!own.length&&coachInviteParam()){
+  try{await request('/rest/v1/rpc/claim_coach_invitation',{method:'POST',body:{invitation_token:coachInviteParam()}});
+   history.replaceState(null,'',location.pathname);return await enterRole();
+  }catch(e){msg('Activation coach : '+e.message,true)}
+ }
+ if(!own.length&&inviteParam()){
+  try{await request('/rest/v1/rpc/claim_athlete_invitation',{method:'POST',body:{invitation_token:inviteParam()}});
+   history.replaceState(null,'',location.pathname);
+   own=await api('athletes','select=id,name,vma&user_id=eq.'+auth.user.id);msg('Compte athlète activé');
+  }catch(e){msg('Activation : '+e.message,true)}
+ }else if(own.length&&inviteParam())history.replaceState(null,'',location.pathname);
+ if(!own.length){role=null;$('#workspace').hidden=true;$('#athlete-space').hidden=true;
+  $('#register').hidden=true;$('#login').hidden=false;
+  msg('Compte non associé à une fiche OTT. Vérifie ton invitation ou contacte ton coach.',true);return;
+ }
+ role='athlete';showAthleteTab('session');$('#workspace').hidden=true;
+ $('#login').hidden=true;$('#register').hidden=true;$('#athlete-space').hidden=false;await loadAthlete();
+}
+let athletePublishedSessions=[],athleteGroupNames=new Map(),selectedAthleteSession=null;
+const sessionDateLabel=date=>{
+ if(!date)return 'Date non définie';
+ const parsed=new Date(date+'T12:00:00');
+ return Number.isNaN(parsed.getTime())?date:new Intl.DateTimeFormat('fr-BE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(parsed);
+};
+async function renderSelectedAthleteSession(){
+ const sel=$('#athlete-session-select'),id=sel.value;
+ selectedAthleteSession=id;
+ const ses=athletePublishedSessions.find(x=>x.id===id);
+ if(!ses){$('#my-sessions').textContent='Sélectionne une séance.';return}
+ $('#my-sessions').textContent='Chargement de la séance…';
+ try{
+  const bs=ses.session_type==='free'?[]:await api('session_blocks','select=*&session_id=eq.'+ses.id+'&order=block_order');
+  if(selectedAthleteSession!==id)return;
+      const lines=bs.map((b,i)=>{
+      const c=athleteBlock(b,ses.reference_vma,myAthlete.vma);
+      const detail=c.distance!==null?c.distance+' m':mmss(c.t);
+      const chrono=c.t!==null?` · <span class="chrono">${fmt(c.t)}</span> / répétition`:'';
+      const rec=c.r!==null?` · <span class="rec">R ${fmt(c.r)}</span>`:b.recovery_type==='fixed'?` · <span class="rec">R ${fmt(b.recovery_value)}</span>`:'';
+      return `<div class="item"><b>Bloc ${i+1} · ${c.n} × ${detail}</b><div>${esc(blockLabel(b))}${chrono}${rec}${c.theoreticalDistance!=null?`<div class="hint">Distance indicative : ≈ ${c.theoreticalDistance} m à cette intensité</div>`:''}</div>${i<bs.length-1?`<div class="hint">Récupération avant le bloc suivant : ${fmt(b.recovery_between)}</div>`:''}</div>`;
+    });
+$('#my-sessions').innerHTML=`<div class="card"><p class="hint" style="margin:0 0 6px">${esc(athleteGroupNames.get(ses.group_id)||'Groupe')}</p><h3 style="font-size:18px;margin-bottom:5px">${esc(ses.name)}</h3><p style="font-size:17px;font-weight:800;color:#00515c;margin:0 0 12px">📅 ${esc(sessionDateLabel(ses.session_date))}</p>${ses.session_type==='free'?`<p style="white-space:pre-wrap">${esc(ses.free_instructions||'Aucune consigne.')}</p>`:lines.join('')||'<p>Aucun bloc.</p>'}</div>`;
+ }catch(e){if(selectedAthleteSession===id)$('#my-sessions').textContent='Impossible de charger cette séance : '+e.message}
+}
+$('#athlete-session-select').addEventListener('change',renderSelectedAthleteSession);
+async function loadAthlete(){
+ const own=await api('athletes','select=id,name,vma&user_id=eq.'+auth.user.id);
+ if(!own.length){$('#athlete-space').hidden=true;$('#login').hidden=false;$('#workspace').hidden=true;role=null;msg('Compte non autorisé ou désactivé. Contacte ton coach.',true);return}
+ $('#update-vma').disabled=false;myAthlete=own[0];$('#athlete-space-title').textContent='Espace athlète de '+myAthlete.name;$('#athlete-name').textContent=myAthlete.name;$('#my-vma').value=myAthlete.vma;renderPaceTable();
+ const memberships=await api('group_members','select=group_id&athlete_id=eq.'+myAthlete.id);
+ const select=$('#athlete-session-select');
+ if(!memberships.length){select.disabled=true;select.innerHTML='';$('#my-sessions').textContent='Aucun groupe attribué.';return}
+ const groupIds=memberships.map(m=>m.group_id);
+ const [available,gs]=await Promise.all([
+  api('sessions','select=id,name,session_date,reference_vma,group_id,session_type,free_instructions&status=eq.published&group_id=in.('+groupIds.join(',')+')&order=session_date.desc'),
+  api('groups','select=id,name&id=in.('+groupIds.join(',')+')')
+ ]);
+ athleteGroupNames=new Map(gs.map(g=>[g.id,g.name]));
+ athletePublishedSessions=available.slice().sort((a,b)=>String(b.session_date||'').localeCompare(String(a.session_date||''))||a.name.localeCompare(b.name));
+ if(!athletePublishedSessions.length){select.disabled=true;select.innerHTML='';$('#my-sessions').textContent='Aucune séance publiée pour le moment.';return}
+ const previous=selectedAthleteSession;
+ select.innerHTML=athletePublishedSessions.map(s=>`<option value="${s.id}">${esc(sessionDateLabel(s.session_date))} · ${esc(s.name)}</option>`).join('');
+ select.disabled=false;
+ const today=new Date(),day=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');const next=athletePublishedSessions.filter(x=>x.session_date>=day).sort((a,b)=>a.session_date.localeCompare(b.session_date))[0];select.value=athletePublishedSessions.some(s=>s.id===previous)?previous:(next||athletePublishedSessions[0]).id;
+ await renderSelectedAthleteSession();
+}
+const paceDistances=[100,200,300,400,500,600,800,1000,1200,1500,5000,10000];
+const paceIntensities=[85,90,95,100,105,110];
+function showAthleteTab(tab){
+ for(const key of ['session','pace','vma']){
+  $('#athlete-tab-'+key).hidden=key!==tab;
+  const button=document.querySelector('[data-athlete-tab="'+key+'"]');
+  button.classList.toggle('active',key===tab);
+  button.setAttribute('aria-selected',String(key===tab));
+ }
+ if(tab==='pace')renderPaceTable();
+}
+document.querySelectorAll('[data-athlete-tab]').forEach(b=>b.addEventListener('click',()=>showAthleteTab(b.dataset.athleteTab)));
+function paceFormat(seconds){
+ const value=Math.max(0,Math.round(seconds));
+ return String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0');
+}
+function renderPaceTable(){
+ if(!myAthlete||!valid(Number(myAthlete.vma),1,35)){
+  $('#pace-vma-label').textContent='VMA indisponible.';$('#pace-head').innerHTML='';$('#pace-body').innerHTML='';return;
+ }
+ const v=Number(myAthlete.vma);
+ $('#pace-vma-label').textContent='VMA actuelle : '+v.toLocaleString('fr-BE')+' km/h · intensités de 85 à 110 %';
+ $('#pace-head').innerHTML='<tr><th scope="col">% VMA</th><th scope="col">Allure / km</th>'+paceDistances.map(d=>'<th scope="col">'+(d>=1000?(d/1000).toLocaleString('fr-BE')+' km':d+' m')+'</th>').join('')+'</tr>';
+ $('#pace-body').innerHTML=paceIntensities.map(p=>'<tr data-intensity="'+p+'"><td>'+p+' %</td><td>'+paceFormat(pace(1000,v,p))+'</td>'+paceDistances.map(d=>'<td>'+paceFormat(pace(d,v,p))+'</td>').join('')+'</tr>').join('');
+}
+$('#update-vma').onclick=async()=>{try{const v=Number($('#my-vma').value);if(!$('#my-vma').value||!valid(v,1,35))throw Error('VMA entre 1 et 35 requise');await request('/rest/v1/rpc/update_my_vma',{method:'POST',body:{new_vma:v}});$('#my-vma-status').textContent='VMA enregistrée';await loadAthlete()}catch(e){$('#my-vma-status').textContent=e.message}};
+$('#athlete-logout').onclick=()=>$('#logout').click();
+let recoverySession=false;
+const recoveryRedirect=()=>location.origin+location.pathname;
+$('#forgot-password').onclick=()=>{$('#login').hidden=true;$('#register').hidden=true;$('#recovery-request').hidden=false;$('#recovery-email').value=$('#email').value.trim()};
+$('#recovery-back').onclick=()=>{$('#recovery-request').hidden=true;$('#login').hidden=false};
+$('#send-recovery').onclick=async()=>{
+ const email=$('#recovery-email').value.trim();
+ if(!email.includes('@')){$('#recovery-message').textContent='Indique une adresse email valide.';return}
+ $('#recovery-message').textContent='Envoi en cours…';
+ try{
+  const response=await fetch(URL+'/auth/v1/recover?redirect_to='+encodeURIComponent(recoveryRedirect()),{method:'POST',headers:authHeaders(),body:JSON.stringify({email})});
+  if(!response.ok){const d=await response.json().catch(()=>({}));throw Error(d.msg||d.message||'Envoi impossible')}
+  $('#recovery-message').textContent='Si un compte existe pour cette adresse, tu recevras un email avec un lien de réinitialisation.';
+ }catch(e){$('#recovery-message').textContent=e.message}
+};
+$('#save-new-password').onclick=async()=>{
+ const password=$('#new-password').value,confirmation=$('#confirm-password').value;
+ if(password.length<8||password!==confirmation){$('#new-password-message').textContent='Les mots de passe doivent correspondre et contenir au moins 8 caractères.';return}
+ $('#new-password-message').textContent='Modification en cours…';
+ try{
+  const response=await fetch(URL+'/auth/v1/user',{method:'PUT',headers:{...authHeaders(),Authorization:'Bearer '+auth.access_token},body:JSON.stringify({password})});
+  const d=await response.json().catch(()=>({}));if(!response.ok)throw Error(d.msg||d.message||'Modification impossible');
+  $('#new-password-message').textContent='Mot de passe modifié. Tu peux te reconnecter.';
+  recoverySession=false;
+  try{await request('/auth/v1/logout',{method:'POST'})}catch(e){}
+  auth=null;forgetAuth();
+  $('#new-password').value='';$('#confirm-password').value='';
+  $('#recovery-update').hidden=true;$('#login').hidden=false;msg('Mot de passe modifié. Connecte-toi avec le nouveau mot de passe.');
+ }catch(e){$('#new-password-message').textContent=e.message}
+};
+async function renderAdmin(){
+ if(role!=='admin')return;
+ try{const list=await api('coaches','select=id,name,role,active&order=name');
+ $('#coach-list').innerHTML=list.map(c=>`<div class="item row"><b>${esc(c.name)}</b><span>${c.role==='admin'?'Administrateur':'Coach'} · ${c.active?'Actif':'Inactif'}</span><button type="button" data-toggle-coach="${c.id}" data-new-status="${c.active?'false':'true'}" class="${c.active?'danger':'primary'}" ${c.id===auth.user.id?'disabled title="Impossible de modifier son propre compte"':''}>${c.active?'Désactiver':'Réactiver'}</button></div>`).join('')||'Aucun coach.';
+ }catch(e){$('#coach-list').textContent='Lecture impossible : '+e.message}
+}
+$('#coach-list').addEventListener('click',async e=>{
+ const button=e.target.closest('[data-toggle-coach]');if(!button||role!=='admin')return;
+ const target=button.dataset.toggleCoach,newStatus=button.dataset.newStatus==='true';
+ if(target===auth.user.id)return;
+ if(!confirm((newStatus?'Réactiver':'Désactiver')+' ce coach ?'))return;
+ button.disabled=true;$('#coach-active-feedback').textContent='Mise à jour…';
+ try{await request('/rest/v1/rpc/set_coach_active',{method:'POST',body:{target_id:target,new_status:newStatus}});
+  $('#coach-active-feedback').textContent='Statut enregistré';await renderAdmin();
+ }catch(err){$('#coach-active-feedback').textContent='Erreur : '+err.message;button.disabled=false}
+});
+$('#create-coach-invite').onclick=async()=>{
+ if(role!=='admin')return;
+ const name=$('#coach-name').value.trim();
+ if(name.length<2||name.length>100){$('#coach-invite-status').textContent='Indique un nom valide (2 à 100 caractères).';return}
+ $('#coach-invite-result').hidden=true;$('#coach-invite-status').textContent='Génération en cours…';
+ try{const data=await request('/functions/v1/create-coach-invitation',{method:'POST',body:{name}});
+ if(!data.invitation_url)throw Error(data.error||'Lien non retourné');
+ $('#coach-invite-link').value=data.invitation_url;$('#coach-invite-result').hidden=false;
+ $('#coach-invite-status').textContent='Lien valable 7 jours. À transmettre uniquement au coach concerné.';
+ }catch(e){$('#coach-invite-status').textContent='Erreur : '+e.message}
+};
+$('#copy-coach-invite').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('#coach-invite-link').value);$('#coach-invite-status').textContent='Lien copié'}
+ catch(e){$('#coach-invite-link').focus();$('#coach-invite-link').select();$('#coach-invite-status').textContent='Lien sélectionné : copie-le manuellement.'}
+};
+async function restoreAuth(){
+ const fragment=new URLSearchParams(location.hash.slice(1));
+ if(fragment.has('error_description')){msg(fragment.get('error_description'),true);history.replaceState(null,'',location.pathname+location.search);return}
+ if(fragment.get('type')==='recovery' && fragment.get('access_token')){
+  auth={access_token:fragment.get('access_token'),refresh_token:fragment.get('refresh_token'),user:null};
+  recoverySession=true;history.replaceState(null,'',location.pathname);
+  $('#login').hidden=true;$('#register').hidden=true;$('#workspace').hidden=true;$('#athlete-space').hidden=true;$('#recovery-request').hidden=true;$('#recovery-update').hidden=false;
+  return;
+ }
+ if(fragment.get('type')==='recovery' && !fragment.get('access_token')){msg('Lien de récupération invalide ou expiré. Demande un nouveau lien.',true);return}
+ if(fragment.get('access_token')){
+  auth={access_token:fragment.get('access_token'),refresh_token:fragment.get('refresh_token'),user:null};
+  history.replaceState(null,'',location.pathname+location.search);
+  const r=await request('/auth/v1/user');auth.user=r;storeAuth();await enterRole();return
+ }
+ const code=new URLSearchParams(location.search).get('code');
+ if(code){msg('Confirmation reçue. Connecte-toi avec ton email et ton mot de passe pour activer ton invitation.');return}
+ const stored=localStorage.getItem(AUTH_KEY)||sessionStorage.getItem(AUTH_KEY);
+ if(stored){
+  try{
+   auth=JSON.parse(stored);
+   if(!auth?.refresh_token)throw Error('Session sans jeton de renouvellement');
+   // On iPhone the access token may have expired while the PWA was closed.
+   await refresh();
+   const u=await request('/auth/v1/user');auth.user=u;storeAuth();await enterRole();
+  }catch(e){auth=null;forgetAuth();$('#login').hidden=false;msg('Reconnecte-toi : '+e.message,true)}
+ }
+ if(!auth&&anyInviteParam()){$('#open-register').hidden=false;showRegistration()}
+}
+async function checkAccountAccess(){
+ if(!auth?.access_token||!role)return;
+ try{
+  if(role==='coach'||role==='admin'){
+   const found=await api('coaches','select=id,role,active&id=eq.'+auth.user.id);
+   if(!found.length||found[0].active!==true)throw Error('Compte coach désactivé');
+  }else{
+   const found=await api('athletes','select=id,active&user_id=eq.'+auth.user.id);
+   if(!found.length||found[0].active!==true)throw Error('Compte athlète désactivé');
+  }
+ }catch(e){
+  if(/401|403|désactivé/.test(e.message)||/permission denied/i.test(e.message)){
+   auth=null;role=null;forgetAuth();
+   $('#workspace').hidden=true;$('#athlete-space').hidden=true;$('#register').hidden=true;$('#login').hidden=false;
+   msg('Accès OTT désactivé ou session expirée. Contacte ton coach si nécessaire.',true);
+  }else msg('Vérification de l’accès impossible : '+e.message,true);
+ }
+}
+async function refreshIfNeeded(){
+ if(!auth?.refresh_token||recoverySession)return;
+ const expiry=Number(auth.expires_at||0);
+ if(!expiry||Date.now()/1000>expiry-90){try{await refresh()}catch(e){msg('Session expirée, reconnecte-toi.',true)}}
+}
+window.addEventListener('focus',()=>{refreshIfNeeded().then(checkAccountAccess)});
+
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshIfNeeded().then(checkAccountAccess)});
+setInterval(()=>refreshIfNeeded().then(checkAccountAccess),60000);
+restoreAuth().catch(e=>msg(e.message,true));
+/*if(stored){auth=JSON.parse(stored);if(auth?.access_token){$('#login').hidden=true;$('#workspace').hidden=false;load().then(()=>msg('Connecté · données synchronisées')).catch(e=>{msg(e.message,true);$('#login').hidden=false;$('#workspace').hidden=true})}}}catch(e){forgetAuth()} */
+})();
+</script><script>if("serviceWorker" in navigator && location.protocol==="https:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(console.warn));}</script><!-- Visual in this file was generated with Microsoft Copilot. --></body></html>

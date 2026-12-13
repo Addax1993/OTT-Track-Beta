@@ -1,2 +1,2 @@
-# OTT-Track-Beta
-Version de test OTT Track
+# OTT-Running-Coach
+Calculateur de séances running pour OTT Triathlon Team

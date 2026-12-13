@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "OTT Track",
+  "short_name": "OTT Track",
+  "description": "Séances, allures et VMA pour OTT Triathlon Team",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f0f6f6",
+  "theme_color": "#00515c",
+  "icons": [
+    {
+      "src": "./ott-run-192-v2.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./ott-run-512-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
