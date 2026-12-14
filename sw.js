@@ -1,4 +1,4 @@
-const CACHE='ott-track-beta-v4';
+const CACHE='ott-track-beta-v5';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./ott-track-banner.jpg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>Promise.all(ASSETS.map(a=>c.add(a).catch(()=>{})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('ott-track-beta-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
@@ -14,15 +14,18 @@ self.addEventListener('fetch',e=>{
 
 self.addEventListener('push',event=>{
  let data={};try{data=event.data?.json()||{}}catch(e){data={body:event.data?.text()||''}}
- const title=String(data.title||'OTT Track Bêta');
- const options={body:String(data.body||'Nouvelle sortie proposée.'),icon:'./ott-run-192-v2.png',badge:'./ott-run-192-v2.png',tag:String(data.tag||'ott-outing'),data:{url:'./?tab=outings'}};
- event.waitUntil(self.registration.showNotification(title,options));
+ const outing=String(data.outing||'');
+ const options={body:String(data.body||'Une nouvelle sortie est disponible.'),icon:'./ott-run-192-v2.png',badge:'./ott-run-192-v2.png',tag:String(data.tag||'ott-outing'),data:{outing}};
+ event.waitUntil(self.registration.showNotification(String(data.title||'OTT Track Bêta · Nouvelle sortie'),options));
 });
 self.addEventListener('notificationclick',event=>{
  event.notification.close();
- event.waitUntil(clients.matchAll({type:'window',includeUncontrolled:true}).then(windows=>{
-  const existing=windows.find(w=>w.url.includes('/OTT-Track-Beta/'));
-  if(existing)return existing.focus();
-  return clients.openWindow('./?tab=outings');
- }));
+ const outing=event.notification.data?.outing||'';
+ const destination=new URL('./?tab=outings'+(outing?'&outing='+encodeURIComponent(outing):''),self.registration.scope).href;
+ event.waitUntil((async()=>{
+  const windows=await clients.matchAll({type:'window',includeUncontrolled:true});
+  const existing=windows.find(w=>w.url.startsWith(self.registration.scope));
+  if(existing){await existing.focus();existing.postMessage({type:'OTT_OPEN_OUTING',outing});return;}
+  await clients.openWindow(destination);
+ })());
 });
